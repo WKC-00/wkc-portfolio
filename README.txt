@@ -33,3 +33,10 @@ assets/files/wang-kaicheng-resume.docx   简历 Word 版（供“下载 Word 版
 【说明】
 - 背景配乐取自《烧秸秆》片尾配乐（片段），仅作作品集氛围音乐使用。
 - 公网发布后，页面上的手机号和邮箱对所有人可见；如不希望被搜索引擎收录，可在 index.html 的 <head> 里加 <meta name="robots" content="noindex">。
+
+【在线地址（GitHub Pages）】
+https://wkc-00.github.io/wkc-portfolio/
+仓库：https://github.com/WKC-00/wkc-portfolio （Public）
+更新方法：改好 index.html / 替换 assets/files/ 里的简历后，在 GitHub 仓库页面
+  Add file → Upload files 上传覆盖并 Commit；约 1 分钟后同一网址自动生效。
+已加 <meta name="robots" content="noindex">，不会被搜索引擎收录；要去掉就删掉 index.html </head> 前这一行。
