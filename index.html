@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>王开成 · 作品集 | WANG KAICHENG</title>
+<meta name="description" content="王开成 — 影视摄影与制作 · 编剧 / 三维建模 / 动作捕捉 / 声音。作品集：全CG短片《归途》、《绿人》、《决战！严州客栈》等。">
+<style>
+  :root{
+    --bg:#0c0b09; --bg2:#13110e; --bg3:#181510;
+    --ink:#f2ece0; --muted:rgba(242,236,224,.72); --faint:rgba(242,236,224,.52);
+    --line:rgba(242,236,224,.14); --line2:rgba(242,236,224,.26);
+    --accent:#e2573f; --accent2:#f0a08e;
+    --serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun",serif;
+    --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+    --latin:"Didot","Bodoni 72","Baskerville","Georgia",serif;
+    --caps:"Helvetica Neue","Arial",sans-serif;
+    --pad:clamp(20px,4.2vw,64px);
+    --maxw:1360px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  body.locked{overflow:hidden;height:100vh}
+  ::selection{background:var(--accent);color:#fff}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  em{font-style:normal;color:var(--accent2)}
+
+  /* ---------- overlays ---------- */
+  #grain{position:fixed;inset:-60%;z-index:9000;pointer-events:none;opacity:.06;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='280' height='280'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    animation:grain 1.1s steps(5) infinite;}
+  @keyframes grain{
+    0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}
+    60%{transform:translate(-3%,4%)}80%{transform:translate(5%,2%)}100%{transform:translate(0,0)}}
+  #vignette{position:fixed;inset:0;z-index:8999;pointer-events:none;
+    background:radial-gradient(120% 90% at 50% 40%,rgba(0,0,0,0) 55%,rgba(0,0,0,.42) 100%);}
+  #progress{position:fixed;left:0;top:0;height:2px;width:0;background:var(--accent);z-index:9600;transition:width .1s linear;}
+
+  /* ---------- intro ---------- */
+  #intro{position:fixed;inset:0;z-index:9500;background:#070605;display:flex;align-items:center;justify-content:center;
+    text-align:center;transition:opacity .9s ease,visibility .9s;}
+  #intro::before{content:"";position:absolute;inset:0;
+    background:url("assets/img/guitu_40.jpg") center/cover no-repeat;opacity:.22;filter:blur(2px) brightness(.8) saturate(.9);}
+  #intro::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 80% at 50% 45%,rgba(7,6,5,.25),rgba(7,6,5,.92));}
+  #intro.out{opacity:0;visibility:hidden}
+  .intro-inner{position:relative;z-index:2;padding:24px}
+  .intro-kicker{font-family:var(--caps);font-size:11px;letter-spacing:.42em;color:var(--accent);margin-bottom:22px}
+  .intro-name{font-family:var(--serif);font-weight:900;font-size:clamp(64px,11vw,150px);line-height:.95;letter-spacing:.08em}
+  .intro-name span{display:block;font-family:var(--latin);font-weight:400;font-size:clamp(13px,1.5vw,20px);
+    letter-spacing:.42em;color:var(--muted);margin-top:18px;padding-left:.3em}
+  .intro-line{margin-top:20px;color:var(--muted);font-size:14px;letter-spacing:.24em}
+  #enter{margin-top:44px;display:inline-flex;align-items:center;gap:16px;border:1px solid var(--line2);
+    padding:15px 30px 15px 34px;border-radius:999px;font-size:15px;letter-spacing:.22em;color:var(--ink);
+    background:rgba(226,87,63,.08);transition:background .4s,border-color .4s,transform .4s}
+  #enter:hover{background:var(--accent);border-color:var(--accent);transform:translateY(-2px)}
+  #enter svg{width:18px;height:18px}
+  #intro small{display:block;margin-top:18px;color:var(--faint);font-size:11.5px;letter-spacing:.2em}
+
+  /* ---------- nav ---------- */
+  #nav{position:fixed;left:0;right:0;top:0;z-index:9200;display:flex;align-items:center;justify-content:space-between;
+    padding:20px var(--pad);transition:background .5s,padding .5s,border-color .5s;border-bottom:1px solid transparent;}
+  #nav.solid{background:rgba(10,9,7,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom-color:var(--line);padding-top:13px;padding-bottom:13px;}
+  .brand{display:flex;align-items:baseline;gap:12px;font-family:var(--serif);font-weight:900;font-size:21px;letter-spacing:.1em}
+  .brand span{font-family:var(--latin);font-weight:400;font-size:10.5px;letter-spacing:.3em;color:var(--muted)}
+  #nav nav{display:flex;gap:clamp(14px,2.4vw,38px);align-items:center}
+  #nav nav a{font-size:13px;letter-spacing:.2em;color:var(--muted);position:relative;padding:6px 0;transition:color .3s}
+  #nav nav a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--accent);transition:width .35s}
+  #nav nav a:hover,#nav nav a.active{color:var(--ink)}
+  #nav nav a:hover::after,#nav nav a.active::after{width:100%}
+  #nav nav a.nav-cta{border:1px solid var(--line2);padding:8px 18px;border-radius:999px;color:var(--ink);margin-left:6px}
+  #nav nav a.nav-cta::after{display:none}
+  #nav nav a.nav-cta:hover{background:var(--accent);border-color:var(--accent)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;height:100vh;min-height:640px;overflow:hidden;background:#000}
+  .hero-slides,.hero-slides .slide{position:absolute;inset:0}
+  .hero-slides .slide{opacity:0;transition:opacity 2.2s ease;will-change:opacity}
+  .hero-slides .slide.is-active{opacity:1}
+  .hero-slides .slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);
+    animation:ken 14s ease-out forwards;filter:brightness(.78) saturate(1.02)}
+  .hero-slides .slide.is-active img{animation:ken 14s ease-out forwards}
+  @keyframes ken{from{transform:scale(1.06)}to{transform:scale(1.16)}}
+  .hero-shade{position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(180deg,rgba(8,7,5,.58) 0%,rgba(8,7,5,.12) 26%,rgba(8,7,5,.22) 62%,rgba(8,7,5,.92) 100%),
+      linear-gradient(90deg,rgba(8,7,5,.55) 0%,rgba(8,7,5,0) 55%);}
+  .hero-content{position:absolute;left:var(--pad);bottom:clamp(92px,15vh,170px);z-index:5;max-width:min(92vw,1100px)}
+  .eyebrow{font-family:var(--caps);font-size:11px;letter-spacing:.4em;color:var(--accent);display:flex;align-items:center;gap:16px}
+  .eyebrow::after{content:"";width:70px;height:1px;background:rgba(226,87,63,.6)}
+  .hero-name{font-family:var(--serif);font-weight:900;font-size:clamp(74px,12.5vw,186px);line-height:.95;letter-spacing:.06em;
+    margin-top:14px;text-shadow:0 4px 60px rgba(0,0,0,.55)}
+  .hero-en{font-family:var(--latin);font-size:clamp(14px,1.6vw,24px);letter-spacing:.44em;color:var(--ink);opacity:.85;margin-top:6px}
+  .hero-tag{margin-top:26px;font-size:clamp(14px,1.15vw,17px);letter-spacing:.08em;color:rgba(242,236,224,.9)}
+  .hero-meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:12.5px;letter-spacing:.16em;color:var(--muted)}
+  .hero-meta span{display:flex;align-items:center;gap:10px}
+  .hero-meta span::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--accent)}
+  .hero-counter{position:absolute;right:var(--pad);bottom:clamp(120px,17vh,190px);z-index:5;font-family:var(--latin);
+    display:flex;align-items:baseline;gap:8px;color:var(--faint);font-size:13px;letter-spacing:.1em}
+  .hero-counter #slideNo{font-size:34px;color:var(--ink);letter-spacing:.02em}
+  .hero-counter i{font-style:normal}
+  .hero-scroll{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);z-index:5;display:flex;flex-direction:column;
+    align-items:center;gap:10px;font-family:var(--caps);font-size:9.5px;letter-spacing:.34em;color:var(--muted)}
+  .hero-scroll i{width:1px;height:44px;background:linear-gradient(180deg,var(--accent),rgba(226,87,63,0));position:relative;overflow:hidden}
+  .hero-scroll i::after{content:"";position:absolute;left:0;top:-100%;width:1px;height:100%;background:var(--ink);animation:drop 2.4s ease-in-out infinite}
+  @keyframes drop{0%{top:-100%}70%{top:100%}100%{top:100%}}
+  .marquee{position:absolute;left:0;right:0;bottom:0;z-index:6;border-top:1px solid var(--line);
+    background:rgba(8,7,5,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);overflow:hidden;height:46px;display:flex;align-items:center}
+  .marquee-track{display:flex;white-space:nowrap;animation:marq 42s linear infinite;font-family:var(--caps);font-size:11.5px;letter-spacing:.26em;color:var(--muted)}
+  .marquee-track span{padding:0 14px}
+  .marquee-track b{color:var(--accent2);font-weight:400}
+  @keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .hero-side{position:absolute;left:14px;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;z-index:5;
+    font-family:var(--caps);font-size:10.5px;letter-spacing:.34em;color:rgba(242,236,224,.58)}
+
+  /* ---------- generic section ---------- */
+  .sec{padding:clamp(60px,7.4vw,116px) 0;position:relative}
+  .wrap{width:min(100% - 2*var(--pad),var(--maxw));margin:0 auto}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:clamp(36px,5vw,72px);
+    padding-bottom:22px;border-bottom:1px solid var(--line)}
+  .sec-head .k{font-family:var(--caps);font-size:11px;letter-spacing:.34em;color:var(--accent)}
+  .sec-head h2{font-family:var(--serif);font-weight:900;font-size:clamp(34px,4.4vw,60px);letter-spacing:.1em;line-height:1.05;margin-top:14px}
+  .sec-head h2 .en{font-family:var(--latin);font-weight:400;font-size:clamp(12px,1.2vw,17px);letter-spacing:.32em;color:var(--faint);
+    margin-left:18px;vertical-align:middle}
+  .sec-head .aside{font-size:13px;letter-spacing:.16em;color:var(--muted);text-align:right;line-height:2}
+
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity 1s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform 1s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+  .about-lead{font-family:var(--serif);font-weight:900;font-size:clamp(30px,3.9vw,58px);line-height:1.28;letter-spacing:.02em}
+  .about-body p{color:var(--muted);font-size:clamp(14.5px,1.15vw,17px);line-height:2;margin-bottom:18px;max-width:56ch}
+  .about-body p b{color:var(--ink);font-weight:600}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:clamp(40px,5.6vw,84px);border-top:1px solid var(--line)}
+  .fact{padding:26px 26px 6px 0;border-right:1px solid var(--line)}
+  .fact:last-child{border-right:0}
+  .fact .n{font-family:var(--latin);font-size:clamp(32px,3.6vw,54px);line-height:1;color:var(--accent);letter-spacing:0}
+  .fact .t{display:block;margin-top:14px;color:var(--muted);font-size:13px;line-height:1.9;letter-spacing:.04em}
+  .fact .t b{color:var(--ink);font-weight:600}
+
+  /* ---------- works ---------- */
+  .work{padding:clamp(40px,5.5vw,86px) 0;border-top:1px solid var(--line)}
+  .work:first-of-type{border-top:0;padding-top:0}
+  .work-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 26px;margin-bottom:10px}
+  .work-index{font-family:var(--latin);font-size:clamp(16px,1.5vw,20px);color:var(--accent);letter-spacing:.1em}
+  .work-title{font-family:var(--serif);font-weight:900;font-size:clamp(34px,4.6vw,68px);line-height:1.08;letter-spacing:.04em}
+  .work-title span{font-family:var(--latin);font-weight:400;font-size:clamp(11px,1.1vw,16px);letter-spacing:.3em;color:rgba(242,236,224,.55);margin-left:18px}
+  .work-meta{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px}
+  .pill{font-family:var(--caps);font-size:10.5px;letter-spacing:.2em;border:1px solid var(--line2);padding:5px 14px;border-radius:999px;color:var(--muted);white-space:nowrap}
+  .pill.hot{border-color:var(--accent);color:var(--accent2)}
+  .work-roles{font-size:13.5px;letter-spacing:.16em;color:var(--ink);margin-bottom:clamp(22px,3vw,40px)}
+  .work-roles i{font-style:normal;color:var(--accent);margin:0 10px}
+
+  .split{display:grid;gap:clamp(22px,3.2vw,48px);align-items:start}
+  .split.poster-left{grid-template-columns:minmax(220px,360px) minmax(0,1fr)}
+  .figure{position:relative;overflow:hidden;background:#000;border:1px solid var(--line);cursor:zoom-in}
+  .figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1),filter .6s;display:block}
+  .figure:hover img{transform:scale(1.045)}
+  .figure .cap{position:absolute;left:0;right:0;bottom:0;padding:38px 18px 14px;font-size:11.5px;letter-spacing:.14em;color:rgba(242,236,224,.92);
+    background:linear-gradient(180deg,rgba(6,5,4,0),rgba(6,5,4,.82));pointer-events:none;opacity:0;transition:opacity .45s}
+  .figure:hover .cap{opacity:1}
+  .figure .tag{position:absolute;left:12px;top:12px;font-family:var(--caps);font-size:9.5px;letter-spacing:.24em;color:#f1ebdf;
+    background:rgba(0,0,0,.55);padding:4px 10px;pointer-events:none}
+  .ar43{aspect-ratio:4/3}
+  .ar23{aspect-ratio:2/3}
+  .figure.contain img{object-fit:contain;background:#0b0a08}
+  .ar169{aspect-ratio:16/9}
+  .ar34{aspect-ratio:3/4}
+  .ar32{aspect-ratio:3/2}
+  .ar11{aspect-ratio:1/1}
+
+  .prose p{color:var(--muted);font-size:clamp(14.5px,1.1vw,16.5px);line-height:1.95;margin-bottom:16px;text-align:justify;text-wrap:pretty}
+  .prose p b{color:var(--ink);font-weight:600}
+  .awards{list-style:none;margin-top:8px}
+  .awards li{position:relative;padding:13px 0 13px 22px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted);line-height:1.75;text-wrap:pretty}
+  .awards li::before{content:"";position:absolute;left:0;top:21px;width:7px;height:7px;background:var(--accent);border-radius:50%}
+  .awards li b{font-family:var(--caps);font-size:10.5px;letter-spacing:.22em;color:var(--accent2);font-weight:400;margin-right:10px;white-space:nowrap}
+  .awards li span{color:var(--ink)}
+
+  .gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(10px,1.3vw,18px);margin-top:clamp(22px,3vw,42px)}
+  .gallery .figure.s3{grid-column:span 3}
+  .gallery .figure.s4{grid-column:span 4}
+  .gallery .figure.s5{grid-column:span 5}
+  .gallery .figure.s6{grid-column:span 6}
+  .gallery .figure.s7{grid-column:span 7}
+  .gallery .figure.s8{grid-column:span 8}
+  .gallery .figure.s12{grid-column:span 12}
+
+  .proof-note{display:flex;align-items:center;gap:14px;margin:clamp(26px,3.2vw,46px) 0 14px;font-family:var(--caps);
+    font-size:10.5px;letter-spacing:.26em;color:var(--faint)}
+  .proof-note b{font-family:var(--serif);font-size:16px;font-weight:900;letter-spacing:.14em;color:var(--ink)}
+  .proof-note::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  .credit-proof{display:grid;grid-template-columns:1fr 1fr 1.18fr;gap:clamp(10px,1.4vw,20px);align-items:start;background:#070605;border:1px solid var(--line);padding:clamp(12px,1.6vw,22px)}
+  .credit-proof figure{display:flex;flex-direction:column;min-width:0}
+  .credit-proof .cimg{height:clamp(150px,16.5vw,232px);display:flex;align-items:center;justify-content:center;background:#0b0a08;border:1px solid var(--line);padding:12px;overflow:hidden;cursor:zoom-in}
+  .credit-proof .cimg img{max-width:100%;max-height:100%;width:auto;height:auto;display:block}
+  .credit-proof figcaption{margin-top:12px;font-size:11.5px;letter-spacing:.08em;color:var(--muted);text-align:center;line-height:1.6}
+  .credit-proof figcaption b{color:var(--accent2);font-weight:600}
+
+  .stats{display:flex;gap:clamp(22px,3.4vw,52px);margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+  .stat .n{font-family:var(--latin);font-size:clamp(32px,3.8vw,58px);line-height:1;color:var(--accent);display:block;letter-spacing:0}
+  .stat .l{display:block;margin-top:10px;font-family:var(--caps);font-size:10.5px;letter-spacing:.14em;color:rgba(242,236,224,.68)}
+
+  /* work 2 posters */
+  .gm-posters{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.3vw,18px)}
+
+  /* cards grid */
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.4vw,20px);margin-top:clamp(18px,2.4vw,30px)}
+  .cards.two{grid-template-columns:repeat(2,1fr)}
+  .cards.two .ph{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;background:#0b0a08}
+  .cards.two .ph img{object-fit:contain}
+  .card{position:relative;display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line);overflow:hidden;
+    transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .5s,box-shadow .5s}
+  .card:hover{transform:translateY(-6px);border-color:var(--line2);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .card .ph{overflow:hidden;background:#000;aspect-ratio:4/3;cursor:zoom-in}
+  .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1);display:block}
+  .card:hover .ph img{transform:scale(1.06)}
+  .card .body{padding:18px 18px 20px;flex:1;display:flex;flex-direction:column;gap:6px}
+  .card .ct{font-family:var(--serif);font-weight:900;font-size:21px;letter-spacing:.04em;line-height:1.3}
+  .card .cm{font-size:12px;letter-spacing:.1em;color:rgba(242,236,224,.8)}
+  .card .cr{margin-top:auto;padding-top:12px;font-size:12.5px;color:var(--accent2);letter-spacing:.06em}
+  .more-list{margin-top:clamp(26px,3vw,44px);border-top:1px solid var(--line)}
+  .more-list li{list-style:none;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);gap:20px;padding:16px 0;border-bottom:1px solid var(--line);text-wrap:pretty;
+    font-size:14px;color:var(--muted);transition:padding .4s,color .4s}
+  .more-list li:hover{padding-left:8px;color:var(--ink)}
+  .more-list li b{color:var(--ink);font-weight:600;letter-spacing:.04em}
+  .more-list li em{color:var(--accent2)}
+
+  /* ---------- timeline ---------- */
+  .timeline{position:relative;margin-top:10px}
+  .timeline::before{content:"";position:absolute;left:118px;top:8px;bottom:8px;width:1px;background:var(--line)}
+  .t-item{display:grid;grid-template-columns:96px minmax(0,1fr);gap:44px;padding:26px 0;position:relative}
+  .t-item::before{content:"";position:absolute;left:113px;top:36px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:1px solid var(--accent);transition:background .4s,box-shadow .4s}
+  .t-item:hover::before{background:var(--accent);box-shadow:0 0 0 6px rgba(226,87,63,.16)}
+  .t-year{font-family:var(--latin);font-size:clamp(22px,2vw,30px);color:var(--accent);line-height:1.15;letter-spacing:.02em}
+  .t-year small{display:block;font-family:var(--caps);font-size:10px;letter-spacing:.2em;color:rgba(242,236,224,.55);margin-top:4px}
+  .t-body h4{font-family:var(--serif);font-weight:900;font-size:clamp(18px,1.6vw,24px);letter-spacing:.04em;line-height:1.5;margin-bottom:6px}
+  .t-body p{color:var(--muted);font-size:14px;line-height:1.9}
+  .t-body .tagrow{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+
+  /* ---------- craft ---------- */
+  .craft-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,30px)}
+  .craft-block{border:1px solid var(--line);background:linear-gradient(180deg,var(--bg2),rgba(19,17,14,.4));padding:clamp(20px,2.2vw,34px);position:relative;overflow:hidden}
+  .craft-block::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:linear-gradient(90deg,var(--accent),rgba(226,87,63,0))}
+  .craft-block h5{font-family:var(--caps);font-size:10.5px;letter-spacing:.28em;color:var(--accent);margin-bottom:20px;font-weight:400}
+  .craft-block .big{font-family:var(--serif);font-weight:900;font-size:clamp(20px,1.9vw,28px);line-height:1.6;letter-spacing:.04em}
+  .craft-block .big span{display:block;color:var(--muted);font-size:.62em;letter-spacing:.1em;margin-top:2px}
+  .craft-soft{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .craft-soft span{font-family:var(--caps);font-size:10.5px;letter-spacing:.16em;border:1px solid var(--line);padding:4px 12px;color:var(--muted)}
+  .craft-soft span.hot{border-color:rgba(226,87,63,.65);color:var(--accent2)}
+
+  /* ---------- contact ---------- */
+  #contact{padding-bottom:60px}
+  .contact-inner{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end;
+    border-top:1px solid var(--line);padding-top:clamp(44px,6vw,90px)}
+  .contact-big{font-family:var(--serif);font-weight:900;font-size:clamp(40px,6.6vw,104px);line-height:1.13;letter-spacing:.04em}
+  .contact-big em{display:inline-block}
+  .contact-side p{color:var(--muted);font-size:14px;letter-spacing:.1em;margin-bottom:22px}
+  .contact-list{list-style:none}
+  .contact-list li{display:flex;align-items:baseline;gap:18px;padding:14px 0;border-top:1px solid var(--line);font-size:14px}
+  .contact-list li:last-child{border-bottom:1px solid var(--line)}
+  .contact-list .k{font-family:var(--caps);font-size:10.5px;letter-spacing:.22em;color:rgba(242,236,224,.58);width:78px;flex:none}
+  .contact-list a,.contact-list span.v{color:var(--ink);letter-spacing:.06em;transition:color .3s}
+  .contact-list a:hover{color:var(--accent2)}
+  .dl-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--line2);padding:12px 24px;border-radius:999px;
+    font-size:13px;letter-spacing:.18em;transition:background .35s,border-color .35s,transform .35s}
+  .btn:hover{background:var(--accent);border-color:var(--accent);transform:translateY(-2px)}
+  .btn.ghost:hover{background:transparent;border-color:var(--ink)}
+  footer.foot{border-top:1px solid var(--line);margin-top:clamp(50px,7vw,110px);padding:26px 0 30px;display:flex;flex-wrap:wrap;
+    justify-content:space-between;gap:10px;font-family:var(--caps);font-size:10.5px;letter-spacing:.2em;color:rgba(242,236,224,.55)}
+
+  /* ---------- player ---------- */
+  #player{position:fixed;right:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);z-index:9300;display:flex;align-items:center;gap:12px;
+    background:rgba(10,9,7,.78);border:1px solid var(--line2);border-radius:999px;padding:10px 18px 10px 14px;
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:border-color .4s,background .4s}
+  #player:hover{border-color:var(--accent)}
+  #player .eq{display:flex;align-items:flex-end;gap:2.5px;height:15px;width:20px}
+  #player .eq i{display:block;width:2.5px;background:var(--accent);height:100%;transform-origin:bottom;animation:eq .9s ease-in-out infinite}
+  #player .eq i:nth-child(2){animation-delay:.18s;animation-duration:.72s}
+  #player .eq i:nth-child(3){animation-delay:.36s;animation-duration:1.02s}
+  #player .eq i:nth-child(4){animation-delay:.1s;animation-duration:.8s}
+  #player.paused .eq i{animation-play-state:paused;height:30%;background:var(--faint)}
+  @keyframes eq{0%,100%{height:22%}50%{height:100%}}
+  #player .pl-label{font-size:11px;letter-spacing:.22em;color:var(--muted)}
+  #player.paused .pl-label{color:var(--faint)}
+
+  /* ---------- lightbox ---------- */
+  #lb{position:fixed;inset:0;z-index:9700;background:rgba(5,4,3,.94);display:flex;align-items:center;justify-content:center;
+    opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;padding:clamp(16px,4vw,60px)}
+  #lb.on{opacity:1;visibility:visible}
+  #lb img{max-width:100%;max-height:82vh;object-fit:contain;box-shadow:0 40px 120px rgba(0,0,0,.6)}
+  #lb .lb-cap{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:12px;letter-spacing:.14em;color:var(--muted);padding:0 20px}
+  #lb .lb-x{position:absolute;top:18px;right:24px;font-family:var(--caps);font-size:11px;letter-spacing:.26em;color:var(--muted);
+    border:1px solid var(--line2);border-radius:999px;padding:8px 18px}
+  #lb .lb-x:hover{color:var(--ink);border-color:var(--accent)}
+
+  /* duo stills (natural aspect, equal height) */
+  .duo{display:flex;gap:clamp(10px,1.3vw,18px);align-items:flex-start;margin-top:clamp(22px,3vw,42px)}
+  .duo .figure{flex:0 1 auto;min-width:0}
+  .duo .figure img{height:clamp(230px,31vw,460px);width:auto;max-width:100%;object-fit:cover}
+  .duo .figure .cap{opacity:1}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1024px){
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .craft-grid{grid-template-columns:1fr}
+    .facts{grid-template-columns:1fr 1fr}
+    .fact:nth-child(2){border-right:0}
+    .contact-inner{grid-template-columns:1fr}
+  }
+  @media (max-width:820px){
+    #nav nav a:not(.nav-cta){display:none}
+    .credit-proof{grid-template-columns:1fr;max-width:520px;margin-left:auto;margin-right:auto}
+    .duo{flex-wrap:wrap}
+    .duo .figure{flex:1 1 100%}
+    .duo .figure img{width:100%;height:auto}
+    .about-grid{grid-template-columns:1fr}
+    .split.poster-left{grid-template-columns:1fr}
+    .gallery .figure.s3,.gallery .figure.s4{grid-column:span 6}
+    .gallery .figure.s5,.gallery .figure.s7,.gallery .figure.s8{grid-column:span 12}
+    .timeline::before{left:7px}
+    .t-item{grid-template-columns:1fr;gap:8px;padding:22px 0 22px 34px}
+    .t-item::before{left:2px;top:32px}
+    .hero-side{display:none}
+    .hero-counter{right:var(--pad);bottom:auto;top:96px}
+    .sec-head{flex-direction:column;align-items:flex-start}
+    .sec-head .aside{text-align:left}
+    .work-meta{margin-left:0}
+  }
+  @media (max-width:560px){
+    .cards,.cards.two{grid-template-columns:1fr}
+    .facts{grid-template-columns:1fr}
+    .fact{border-right:0;border-bottom:1px solid var(--line);padding:20px 0 14px}
+    .stat .n{font-size:30px}
+    .stats{flex-wrap:wrap;gap:18px 30px}
+    .more-list li{grid-template-columns:1fr;gap:4px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+<meta name="robots" content="noindex">
+</head>
+<body class="locked">
+<div id="grain" aria-hidden="true"></div>
+<div id="vignette" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"></div>
+
+<!-- ===================== INTRO / ENTER ===================== -->
+<div id="intro">
+  <div class="intro-inner">
+    <div class="intro-kicker">PORTFOLIO · 2026</div>
+    <div class="intro-name">王开成<span>WANG KAICHENG</span></div>
+    <div class="intro-line">编剧 · 三维建模 · 动作捕捉 · 声音</div>
+    <br>
+    <button id="enter" type="button">
+      <span>进入作品集</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+    </button>
+    <small>本站含背景配乐 · 点击进入即开始播放</small>
+  </div>
+</div>
+
+<!-- ===================== NAV ===================== -->
+<header id="nav">
+  <a class="brand" href="#hero">王开成<span>WANG KAICHENG</span></a>
+  <nav>
+    <a href="#works">作品</a>
+    <a href="#about">关于</a>
+    <a href="#journey">履历</a>
+    <a href="#craft">能力</a>
+    <a href="#contact" class="nav-cta">联系</a>
+  </nav>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="hero">
+  <div class="hero-slides">
+    <div class="slide is-active"><img src="assets/img/guitu_40.jpg" alt="《归途》静帧：空超市中，女孩的背影迎向亮着光的门"></div>
+    <div class="slide"><img src="assets/img/guitu_86.jpg" alt="《归途》静帧：街角便利店前走过的女子"></div>
+    <div class="slide"><img src="assets/img/guitu_98.jpg" alt="《归途》静帧：清晨空荡的街巷与楼群"></div>
+    <div class="slide"><img src="assets/img/guitu_64.jpg" alt="《归途》静帧：晴天的健身角"></div>
+  </div>
+  <div class="hero-shade"></div>
+  <div class="hero-side">SELECTED WORKS · 2023 — 2026</div>
+
+  <div class="hero-content">
+    <div class="eyebrow">PORTFOLIO · 2026</div>
+    <h1 class="hero-name">王开成</h1>
+    <div class="hero-en">WANG KAICHENG</div>
+    <p class="hero-tag">全 CG 短片《归途》编剧 · 三维建模师 · 主角动作捕捉演员</p>
+    <div class="hero-meta">
+      <span>浙江传媒学院 · 华策电影学院</span>
+      <span>影视摄影与制作</span>
+      <span>浙江 · 杭州</span>
+    </div>
+  </div>
+
+  <div class="hero-counter"><span id="slideNo">01</span><i>/</i><span>04</span></div>
+  <div class="hero-scroll"><span>SCROLL</span><i></i></div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>《归途》THE RETURN</span><span><b>编剧</b> 王开成</span><span><b>三维建模师</b> 王开成</span><span><b>主角 · 动作捕捉</b> 王开成</span>
+      <span>《绿人》GREEN MAN</span><span><b>执行制片</b> 王开成</span><span>《决战！严州客栈》</span><span><b>执行导演 · 后期声音制作</b> 王开成</span>
+      <span>《烧秸秆》</span><span><b>主创作者 · 声音指导 / 录音师 / 声音后期 / 音效设计</b> 王开成</span><span>《换牙期》</span><span><b>主演 / 声音指导</b> 王开成</span><span>《邦锦美朵》</span>
+      <span>《归途》THE RETURN</span><span><b>编剧</b> 王开成</span><span><b>三维建模师</b> 王开成</span><span><b>主角 · 动作捕捉</b> 王开成</span>
+      <span>《绿人》GREEN MAN</span><span><b>执行制片</b> 王开成</span><span>《决战！严州客栈》</span><span><b>执行导演 · 后期声音制作</b> 王开成</span>
+      <span>《烧秸秆》</span><span><b>主创作者 · 声音指导 / 录音师 / 声音后期 / 音效设计</b> 王开成</span><span>《换牙期》</span><span><b>主演 / 声音指导</b> 王开成</span><span>《邦锦美朵》</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section class="sec" id="about">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <div>
+        <div class="k">01 — 关于</div>
+        <h2>关于<span class="en">ABOUT</span></h2>
+      </div>
+      <div class="aside">浙江传媒学院 · 华策电影学院<br>影视摄影与制作 · 2023 级</div>
+    </header>
+
+    <div class="about-grid">
+      <p class="about-lead reveal">把故事写进画面，<br>再把画面做成<em>声音</em>。</p>
+      <div class="about-body reveal" style="--d:.12s">
+        <p>浙江传媒学院华策电影学院影视摄影与制作专业 2023 级本科生，电影摄影与制作方向。习惯把一个项目从第一稿剧本跟到最后一帧——<b>编剧、三维建模、动作捕捉、声音设计</b>，哪一环需要，就站在哪一环。</p>
+        <p>全 CG 短片《归途》从剧本、场景与角色建模到主角动作捕捉全程深度参与，影片入围 2026 北京国际电影节 · 第 33 届大学生电影节「动画实验单元」；担任执行制片的《绿人》入围第 49 届克莱蒙费朗国际短片电影节国际竞赛；在校企合作影片《决战！严州客栈》《换牙期》中担纲声音与表演。</p>
+      </div>
+    </div>
+
+    <div class="facts">
+      <div class="fact reveal"><span class="n">2026</span><span class="t"><b>北京国际电影节 · 第 33 届大学生电影节</b><br>国际大学生原创影片推选「动画实验单元」入围</span></div>
+      <div class="fact reveal" style="--d:.1s"><span class="n">49th</span><span class="t"><b>克莱蒙费朗国际短片电影节</b><br>国际竞赛单元入围 · 2027 法国世界首映</span></div>
+      <div class="fact reveal" style="--d:.2s"><span class="n">0.58%</span><span class="t"><b>《绿人》入选率</b><br>10,900 部投稿 · 国际竞赛单元入选 63 部</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WORKS ===================== -->
+<section class="sec" id="works" style="padding-top:0">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <div>
+        <div class="k">02 — 作品</div>
+        <h2>作品<span class="en">SELECTED WORKS</span></h2>
+      </div>
+      <div class="aside">全 CG 动画 · 剧情短片 · AIGC<br>点击图片可放大浏览</div>
+    </header>
+
+    <!-- ---------- WORK 01 归途 ---------- -->
+    <article class="work" id="work-guitu">
+      <header class="work-head reveal">
+        <div class="work-index">作品 01</div>
+        <h3 class="work-title">《归途》<span>THE RETURN</span></h3>
+        <div class="work-meta">
+          <span class="pill">全 CG 动画短片</span><span class="pill">3′19″</span><span class="pill hot">2026</span>
+        </div>
+      </header>
+      <p class="work-roles reveal">编剧<i>·</i>三维建模师<i>·</i>主角动作捕捉演员</p>
+
+      <div class="split poster-left">
+        <figure class="figure ar23 reveal" data-large="assets/img/guitu_poster.jpg" data-cap="《归途》THE RETURN · 海报">
+          <img src="assets/img/guitu_poster.jpg" alt="《归途》海报：黑底白色水墨书法片名" loading="lazy">
+          <span class="tag">POSTER</span>
+          <span class="cap">《归途》THE RETURN · 海报</span>
+        </figure>
+        <div class="prose reveal" style="--d:.1s">
+          <p>一部 <b>全 CG 动画短片</b>。从剧本创作、场景与角色三维建模，到主角动作捕捉表演，均深度参与；片尾字幕中，王开成分别署名于「核心创作 — 编剧」「演员 — 主角 动捕」「三维制作 — 三维建模师」三个岗位。</p>
+          <ul class="awards">
+            <li><b>入围</b><span>2026 北京国际电影节 · 第 33 届大学生电影节 / 第 26 届国际大学生原创影片推选「动画实验单元」</span></li>
+            <li><b>获奖</b><span>中国好创意全国数字艺术设计大赛 · 第 2 届青瞳视觉「数字造梦」专项大赛（2026.07）</span></li>
+            <li><b>规格</b><span>1920×1440 · 24 fps · 全 CG 动画 · 片长 3′19″</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="gallery">
+        <figure class="figure s6 ar43 reveal" data-large="assets/img/guitu_64.jpg" data-cap="《归途》静帧 01 · 晴天的健身角">
+          <img src="assets/img/guitu_64.jpg" alt="《归途》静帧：晴天健身角" loading="lazy"><span class="tag">STILL 01</span><span class="cap">STILL 01 · 晴天的健身角</span>
+        </figure>
+        <figure class="figure s6 ar43 reveal" style="--d:.08s" data-large="assets/img/guitu_86.jpg" data-cap="《归途》静帧 02 · 街角的便利店">
+          <img src="assets/img/guitu_86.jpg" alt="《归途》静帧：街角便利店" loading="lazy"><span class="tag">STILL 02</span><span class="cap">STILL 02 · 街角的便利店</span>
+        </figure>
+        <figure class="figure s6 ar43 reveal" data-large="assets/img/guitu_98.jpg" data-cap="《归途》静帧 03 · 清晨的街巷">
+          <img src="assets/img/guitu_98.jpg" alt="《归途》静帧：清晨街巷" loading="lazy"><span class="tag">STILL 03</span><span class="cap">STILL 03 · 清晨的街巷</span>
+        </figure>
+        <figure class="figure s6 ar43 reveal" style="--d:.08s" data-large="assets/img/guitu_still_pigeon.jpg" data-cap="《归途》静帧 04 · 鸽群与白楼">
+          <img src="assets/img/guitu_still_pigeon.jpg" alt="《归途》静帧：鸽群飞过居民楼" loading="lazy"><span class="tag">STILL 04</span><span class="cap">STILL 04 · 鸽群与白楼</span>
+        </figure>
+        <figure class="figure s6 ar169 reveal" data-large="assets/img/guitu_blender1.jpg" data-cap="三维制作 · Blender 中的《归途》街景与合成节点">
+          <img src="assets/img/guitu_blender1.jpg" alt="Blender 中的《归途》三维制作界面" loading="lazy"><span class="tag">3D · BLENDER</span><span class="cap">三维场景与合成节点</span>
+        </figure>
+        <figure class="figure s6 ar169 reveal" style="--d:.08s" data-large="assets/img/guitu_blender2.jpg" data-cap="三维制作 · Blender 资产与 UV 工作区">
+          <img src="assets/img/guitu_blender2.jpg" alt="Blender 三维资产与 UV 编辑工作区" loading="lazy"><span class="tag">3D · BLENDER</span><span class="cap">三维资产与 UV 工作区</span>
+        </figure>
+      </div>
+
+      <div class="proof-note reveal"><b>片尾字幕</b> END CREDITS · 王开成 KAICHENG WANG</div>
+      <div class="credit-proof reveal">
+        <figure data-large="assets/img/credit_writer.jpg" data-cap="《归途》片尾字幕 · 核心创作：编剧 王开成">
+          <div class="cimg"><img src="assets/img/credit_writer.jpg" alt="片尾字幕：核心创作 编剧 王开成" loading="lazy"></div>
+          <figcaption>核心创作 · <b>编剧</b>　Screenwriter</figcaption>
+        </figure>
+        <figure data-large="assets/img/credit_actor.jpg" data-cap="《归途》片尾字幕 · 演员：主角 动捕 饰 王开成">
+          <div class="cimg"><img src="assets/img/credit_actor.jpg" alt="片尾字幕：演员 主角 动捕 饰 王开成" loading="lazy"></div>
+          <figcaption>演员 · <b>主角 动捕</b>　Motion Capture Performer</figcaption>
+        </figure>
+        <figure data-large="assets/img/credit_3d.jpg" data-cap="《归途》片尾字幕 · 三维制作：三维建模师 王开成">
+          <div class="cimg"><img src="assets/img/credit_3d.jpg" alt="片尾字幕：三维制作 三维建模师 王开成" loading="lazy"></div>
+          <figcaption>三维制作 · <b>三维建模师</b>　3D Modeler</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- ---------- WORK 02 绿人 ---------- -->
+    <article class="work" id="work-greenman">
+      <header class="work-head reveal">
+        <div class="work-index">作品 02</div>
+        <h3 class="work-title">《绿人》<span>GREEN MAN</span></h3>
+        <div class="work-meta">
+          <span class="pill">艺术剧情短片</span><span class="pill">2025</span><span class="pill hot">执行制片</span>
+        </div>
+      </header>
+
+      <div class="split" style="grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)">
+        <div class="gm-posters reveal">
+          <figure class="figure ar34" data-large="assets/img/greenman_poster.jpg" data-cap="《绿人》GREEN MAN · 主海报">
+            <img src="assets/img/greenman_poster.jpg" alt="《绿人》海报" loading="lazy"><span class="tag">POSTER</span><span class="cap">《绿人》主海报</span>
+          </figure>
+          <figure class="figure ar34 contain" data-large="assets/img/greenman_selection.jpg" data-cap="《绿人》 · 克莱蒙费朗国际短片电影节官方入围">
+            <img src="assets/img/greenman_selection.jpg" alt="《绿人》克莱蒙费朗国际短片电影节官方入围" loading="lazy"><span class="tag">OFFICIAL SELECTION</span><span class="cap">官方入围 · 2027</span>
+          </figure>
+        </div>
+        <div class="prose reveal" style="--d:.1s">
+          <p style="font-family:var(--serif);font-weight:900;font-size:clamp(20px,2.1vw,30px);line-height:1.5;color:var(--ink);margin-bottom:16px">
+            入围第 49 届克莱蒙费朗国际短片电影节<em>国际竞赛单元</em>，2027 年法国世界首映。</p>
+          <p>艺术剧情短片《绿人》（导演 孙梦），2025 年拍摄。王开成担任<b>执行制片</b>，参与拍摄期制片统筹与现场执行。克莱蒙费朗国际短片电影节为 FIAPF A 类电影节，本届共 10,900 部作品投稿，国际竞赛单元仅入选 63 部。</p>
+          <div class="stats">
+            <div class="stat"><span class="n" data-count="10900" data-sep="1">10,900</span><span class="l">SUBMISSIONS 投稿</span></div>
+            <div class="stat"><span class="n" data-count="63">63</span><span class="l">SELECTED 入选</span></div>
+            <div class="stat"><span class="n" data-count="0.58" data-dec="2" data-suffix="%">0.58%</span><span class="l">RATE 入选率</span></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ---------- WORK 03 决战！严州客栈 ---------- -->
+    <article class="work" id="work-jz">
+      <header class="work-head reveal">
+        <div class="work-index">作品 03</div>
+        <h3 class="work-title">《决战！严州客栈》</h3>
+        <div class="work-meta">
+          <span class="pill">艺术剧情短片</span><span class="pill">2025</span>
+        </div>
+      </header>
+      <p class="work-roles reveal">执行导演（兼配演）<i>·</i>后期声音制作</p>
+
+      <div class="gallery" style="margin-top:0">
+        <figure class="figure s4 ar43 reveal" data-large="assets/img/jz_still_1.jpg" data-cap="《决战！严州客栈》剧照 01 · 客栈夜话">
+          <img src="assets/img/jz_still_1.jpg" alt="《决战！严州客栈》剧照：夜晚客栈里围坐饮酒" loading="lazy"><span class="tag">STILL 01</span><span class="cap">客栈夜话</span>
+        </figure>
+        <figure class="figure s4 ar43 reveal" style="--d:.08s" data-large="assets/img/jz_still_2.jpg" data-cap="《决战！严州客栈》剧照 02 · 古镇街巷">
+          <img src="assets/img/jz_still_2.jpg" alt="《决战！严州客栈》剧照：雨天古镇街巷" loading="lazy"><span class="tag">STILL 02</span><span class="cap">古镇街巷</span>
+        </figure>
+        <figure class="figure s4 ar43 reveal" style="--d:.16s" data-large="assets/img/jz_still_3.jpg" data-cap="《决战！严州客栈》剧照 03 · 客栈柜台">
+          <img src="assets/img/jz_still_3.jpg" alt="《决战！严州客栈》剧照：客栈柜台" loading="lazy"><span class="tag">STILL 03</span><span class="cap">客栈柜台</span>
+        </figure>
+      </div>
+
+      <div class="prose reveal" style="max-width:920px;margin-top:clamp(18px,2.4vw,34px)">
+        <p>建德市新安旅游投资有限公司 × 浙江建德富春江国家森林公园旅游有限公司合作影片。王开成担任<b>执行导演（兼配演）</b>，并负责<b>后期声音制作</b>。</p>
+        <ul class="awards">
+          <li><b>获奖</b><span>A 类学科竞赛 · 浙江省大学生乡村振兴创意大赛 <em>二等奖</em>　参赛作品《味艺双绝：梅城古镇美食影像志》</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- ---------- WORK 04 烧秸秆 ---------- -->
+    <article class="work" id="work-sjg">
+      <header class="work-head reveal">
+        <div class="work-index">作品 04</div>
+        <h3 class="work-title">《烧秸秆》</h3>
+        <div class="work-meta">
+          <span class="pill">导演基础 · 剧情短片</span><span class="pill">20′16″</span><span class="pill">2024</span>
+        </div>
+      </header>
+      <p class="work-roles reveal">主创作者<i>·</i>声音指导<i>·</i>录音师<i>·</i>声音后期<i>·</i>音效设计</p>
+
+      <div class="duo">
+        <figure class="figure reveal" data-large="assets/img/sjg_still_1.jpg" data-cap="《烧秸秆》剧照 · 夕阳下的田野">
+          <img src="assets/img/sjg_still_1.jpg" alt="《烧秸秆》剧照：夕阳下的田野" loading="lazy"><span class="tag">STILL 01</span><span class="cap">STILL 01 · 夕阳下的田野</span>
+        </figure>
+        <figure class="figure reveal" style="--d:.08s" data-large="assets/img/sjg_still_2.jpg" data-cap="《烧秸秆》剧照 · 新娘与新郎">
+          <img src="assets/img/sjg_still_2.jpg" alt="《烧秸秆》剧照：黑白虚焦的新娘与新郎" loading="lazy"><span class="tag">STILL 02</span><span class="cap">STILL 02 · 新娘与新郎</span>
+        </figure>
+      </div>
+
+      <div class="split" style="grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);margin-top:clamp(18px,2.4vw,34px)">
+        <figure class="figure ar169 reveal" data-large="assets/img/sjg_credit_sound.jpg" data-cap="《烧秸秆》片尾字幕 · 声音组：声音指导 / 录音师 / 声音后期 / 音效设计 王开成">
+          <img src="assets/img/sjg_credit_sound.jpg" alt="《烧秸秆》片尾字幕：声音组署名 王开成" loading="lazy"><span class="tag">END CREDITS · 声音组</span><span class="cap">片尾字幕 · 声音组</span>
+        </figure>
+        <div class="prose reveal" style="--d:.1s">
+          <p>导演基础课程结业作品，指导教师 徐响。片尾字幕「声音组」中，王开成署名<b>声音指导</b>「录音师」「声音后期」「音效设计」，并位列影片<b>主创作者</b>之一。</p>
+          <ul class="awards">
+            <li><b>获奖</b><span>导演基础结业作品 <em>结业一等奖</em></span></li>
+            <li><b>规格</b><span>1920×1080 · 25 fps · 片长 20′16″</span></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- ---------- MORE WORKS ---------- -->
+    <article class="work" id="work-more">
+      <header class="work-head reveal">
+        <div class="work-index">MORE</div>
+        <h3 class="work-title">更多作品<span>MORE WORKS</span></h3>
+      </header>
+
+      <div class="cards two">
+        <div class="card reveal">
+          <div class="ph" data-large="assets/img/hyq_poster.jpg" data-cap="《换牙期》海报 · 导演 李平"><img src="assets/img/hyq_poster.jpg" alt="《换牙期》海报" loading="lazy"></div>
+          <div class="body">
+            <div class="ct">《换牙期》</div>
+            <div class="cm">合作影片 · 2024 · 主演 / 声音指导 · 导演 李平</div>
+            <div class="cr">建德 · 新安旅游 × 富春江国家森林公园 合作影片，并获奖</div>
+          </div>
+        </div>
+        <div class="card reveal" style="--d:.08s">
+          <div class="ph" data-large="assets/img/bjmd_poster.jpg" data-cap="《邦锦美朵》片名画面 · PANGJINMEIDU"><img src="assets/img/bjmd_poster.jpg" alt="《邦锦美朵》片名画面" loading="lazy"></div>
+          <div class="body">
+            <div class="ct">《邦锦美朵》</div>
+            <div class="cm">AIGC 影片 · PANGJINMEIDU</div>
+            <div class="cr">西藏介观当代艺术博物馆合作出品 · 杭州折叠镜像科技有限公司承制</div>
+          </div>
+        </div>
+      </div>
+
+      <ul class="more-list">
+        <li class="reveal"><b>《千鹤妇女精神的赓续传承 VR 影像》</b><span>2024 暑期社会实践（MEAN360 团队）· 推荐为院级优秀团队、优秀实践成果</span></li>
+        <li class="reveal"><b>《平行宇宙》系列（三部曲）</b><span>毕业设计影片 · 执行制片</span></li>
+        <li class="reveal"><b>《当我把眼睛沉入你的眼睛》</b><span>制片 / 美术 · 2023 第七届 KO 短片创作赛 <em>最佳摄影提名奖</em></span></li>
+        <li class="reveal"><b>《桂花年糕》</b><span>桐乡市文旅宣传片 · 全流程拍摄；浙江传媒学院桐乡研究院 × 小仓熊生活科技合作宣传项目</span></li>
+        <li class="reveal"><b>《余烬》《从头来》《阿戈尔的荒原》《朝蝶》</b><span>在校课程创作</span></li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- ===================== JOURNEY ===================== -->
+<section class="sec" id="journey">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <div>
+        <div class="k">03 — 履历</div>
+        <h2>履历<span class="en">JOURNEY</span></h2>
+      </div>
+      <div class="aside">创作 · 获奖 · 校园</div>
+    </header>
+
+    <div class="timeline">
+      <div class="t-item reveal">
+        <div class="t-year">2026<small>NOW</small></div>
+        <div class="t-body">
+          <h4>《归途》入围第 33 届大学生电影节「动画实验单元」</h4>
+          <p>2026 北京国际电影节 · 第 33 届大学生电影节 / 第 26 届国际大学生原创影片推选；获中国好创意全国数字艺术设计大赛 · 第 2 届青瞳视觉「数字造梦」专项大赛获奖证书；华策电影学院奖学金（2025–2026 学年）。</p>
+          <div class="tagrow"><span class="pill hot">入围</span><span class="pill">获奖</span><span class="pill">奖学金</span></div>
+        </div>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-year">2025</div>
+        <div class="t-body">
+          <h4>《绿人》入围克莱蒙费朗 · 乡村振兴大赛获二等奖</h4>
+          <p>担任执行制片的《绿人》入围第 49 届克莱蒙费朗国际短片电影节国际竞赛单元（FIAPF A 类，10,900 部投稿 / 63 部入选，2027 法国世界首映）；团队作品《味艺双绝：梅城古镇美食影像志》获浙江省大学生乡村振兴创意大赛（A 类）二等奖；参演并负责声音的《决战！严州客栈》同期完成。</p>
+          <div class="tagrow"><span class="pill hot">入围</span><span class="pill">获奖</span></div>
+        </div>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-year">2024</div>
+        <div class="t-body">
+          <h4>《换牙期》主演 / 声音指导 · 《烧秸秆》结业一等奖</h4>
+          <p>合作影片《换牙期》担任主演与声音指导并获奖；导演基础结业作品《烧秸秆》（20′16″）获结业一等奖，担任主创作者与声音指导 / 录音师 / 声音后期 / 音效设计；千鹤村 VR 影像获推荐为院级优秀团队、优秀实践成果；毕业设计影片《平行宇宙》系列担任执行制片；华策电影学院奖学金（2023–2024 学年）。</p>
+          <div class="tagrow"><span class="pill">获奖</span><span class="pill">奖学金</span></div>
+        </div>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-year">2023<small>—</small></div>
+        <div class="t-body">
+          <h4>进入浙江传媒学院 · 华策电影学院</h4>
+          <p>《当我把眼睛沉入你的眼睛》获第七届 KO 短片创作赛最佳摄影提名奖（制片 / 美术）；华策电影学院元旦艺术节《寻·光》舞台监制；校艺术团「十佳歌手」总决赛先导片声音设计；有戏社团编剧部、校艺术团摄影部成员。</p>
+          <div class="tagrow"><span class="pill">提名奖</span><span class="pill">校园</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CRAFT ===================== -->
+<section class="sec" id="craft">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <div>
+        <div class="k">04 — 能力</div>
+        <h2>能力<span class="en">CRAFT</span></h2>
+      </div>
+      <div class="aside">软件 · 方向<br>从前期策划到后期交付</div>
+    </header>
+
+    <div class="craft-grid">
+      <div class="craft-block reveal">
+        <h5>3D / ANIMATION</h5>
+        <div class="big">三维与动画<span>建模 · 动捕 · 引擎</span></div>
+        <div class="craft-soft"><span class="hot">Blender</span><span class="hot">Maya</span><span class="hot">Unreal Engine</span></div>
+      </div>
+      <div class="craft-block reveal" style="--d:.1s">
+        <h5>EDIT / COLOR / VFX</h5>
+        <div class="big">剪辑 · 调色 · 视效<span>后期全流程</span></div>
+        <div class="craft-soft"><span class="hot">DaVinci Resolve</span><span class="hot">Premiere Pro</span><span class="hot">After Effects</span></div>
+      </div>
+      <div class="craft-block reveal" style="--d:.2s">
+        <h5>SOUND</h5>
+        <div class="big">声音<span>录音 · 后期 · 音效设计</span></div>
+        <div class="craft-soft"><span class="hot">Pro Tools</span><span class="hot">Adobe Audition</span></div>
+      </div>
+    </div>
+
+    <div class="craft-block reveal" style="margin-top:clamp(16px,2vw,28px)">
+      <h5>FOCUS · 方向</h5>
+      <div class="craft-soft" style="margin-top:0">
+        <span class="hot">编剧</span><span class="hot">三维建模</span><span class="hot">动作捕捉</span><span class="hot">声音制作</span>
+        <span>剪辑</span><span>视觉特效</span><span>策划</span><span>制片</span><span>导演</span><span>表演</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="contact-inner">
+      <div>
+        <div class="eyebrow reveal" style="margin-bottom:22px">CONTACT · 2026</div>
+        <h2 class="contact-big reveal">聊聊下一个<br><em>项目</em>。</h2>
+      </div>
+      <div class="contact-side reveal" style="--d:.12s">
+        <p>编剧、三维、动捕、声音——任何一个环节，都可以找我。</p>
+        <ul class="contact-list">
+          <li><span class="k">PHONE</span><a href="tel:+8615706761710">157 0676 1710</a></li>
+          <li><span class="k">EMAIL</span><a href="mailto:xzo_o@qq.com">xzo_o@qq.com</a></li>
+          <li><span class="k">BASE</span><span class="v">浙江 · 杭州</span></li>
+          <li><span class="k">SCHOOL</span><span class="v">浙江传媒学院 · 华策电影学院</span></li>
+        </ul>
+        <div class="dl-row">
+          <a class="btn" href="assets/files/wang-kaicheng-resume.pdf" download>下载简历 PDF</a>
+          <a class="btn ghost" href="assets/files/wang-kaicheng-resume.docx" download>下载 Word 版</a>
+        </div>
+      </div>
+    </div>
+    <footer class="foot">
+      <span>© 2026 王开成 WANG KAICHENG · PORTFOLIO</span>
+      <span>背景配乐 · 《烧秸秆》片尾配乐（片段）</span>
+    </footer>
+  </div>
+</section>
+
+<!-- ===================== PLAYER / LIGHTBOX ===================== -->
+<button id="player" class="paused" type="button" aria-label="开启或关闭背景音乐">
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <span class="pl-label">配乐</span>
+</button>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="图片预览">
+  <button class="lb-x" type="button">关闭 ESC</button>
+  <img id="lbImg" src="" alt="">
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
+<audio id="bgm" src="assets/audio/bgm.mp3" loop preload="auto"></audio>
+
+<script>
+(function(){
+  var $ = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  /* ---------- reveal on scroll ---------- */
+  var io = null;
+  if ('IntersectionObserver' in window) {
+    io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -2% 0px' });
+    $$('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    $$('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---------- nav / progress / active link ---------- */
+  var nav = $('#nav'), progress = $('#progress');
+  var secs = ['hero','about','works','journey','craft','contact'].map(function(id){ return document.getElementById(id); });
+  var links = $$('#nav nav a');
+  function onScroll(){
+    var y = window.pageYOffset || document.documentElement.scrollTop;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (h > 0 ? Math.min(100, (y / h) * 100) : 0) + '%';
+    if (y > 60) nav.classList.add('solid'); else nav.classList.remove('solid');
+    var cur = 'hero';
+    secs.forEach(function(s){ if (s && s.offsetTop - 140 <= y) cur = s.id; });
+    if (y + window.innerHeight >= document.documentElement.scrollHeight - 3) cur = 'contact';
+    links.forEach(function(a){
+      var href = a.getAttribute('href').slice(1);
+      if (href === cur) a.classList.add('active'); else a.classList.remove('active');
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- hero slides ---------- */
+  var slides = $$('.hero-slides .slide'), slideNo = $('#slideNo'), si = 0;
+  function goSlide(n){
+    slides[si].classList.remove('is-active');
+    si = (n + slides.length) % slides.length;
+    slides[si].classList.add('is-active');
+    slideNo.textContent = ('0' + (si + 1)).slice(-2);
+  }
+  var slideTimer = null;
+  function startSlides(){
+    if (slideTimer) return;
+    slideTimer = setInterval(function(){ goSlide(si + 1); }, 5600);
+  }
+
+  /* ---------- background music ---------- */
+  var bgm = $('#bgm'), player = $('#player');
+  bgm.volume = 0;
+  var targetVol = 0.5, fadeTimer = null;
+  function fadeTo(v){
+    clearInterval(fadeTimer);
+    fadeTimer = setInterval(function(){
+      var d = v - bgm.volume;
+      if (Math.abs(d) < 0.015) { bgm.volume = v; clearInterval(fadeTimer); return; }
+      bgm.volume = Math.min(1, Math.max(0, bgm.volume + d * 0.12));
+    }, 40);
+  }
+  function playMusic(){
+    var p = bgm.play();
+    if (p && p.catch) p.catch(function(){});
+    fadeTo(targetVol);
+    player.classList.remove('paused');
+  }
+  function pauseMusic(){
+    fadeTo(0);
+    setTimeout(function(){ bgm.pause(); }, 260);
+    player.classList.add('paused');
+  }
+  player.addEventListener('click', function(){
+    if (bgm.paused) { playMusic(); } else { pauseMusic(); }
+  });
+
+  /* ---------- intro ---------- */
+  var intro = $('#intro'), enter = $('#enter');
+  function enterSite(){
+    document.body.classList.remove('locked');
+    intro.classList.add('out');
+    setTimeout(function(){ if (intro && intro.parentNode) intro.parentNode.removeChild(intro); }, 1100);
+    playMusic();
+    startSlides();
+    onScroll();
+  }
+  enter.addEventListener('click', enterSite);
+  document.addEventListener('keydown', function(e){
+    if ((e.key === 'Enter' || e.key === ' ') && document.body.classList.contains('locked')) { enterSite(); }
+  });
+
+  /* ---------- counters ---------- */
+  function animateCount(el){
+    var target = parseFloat(el.getAttribute('data-count'));
+    var sep = el.getAttribute('data-sep') === '1';
+    var dec = parseInt(el.getAttribute('data-dec') || '0', 10);
+    var suffix = el.getAttribute('data-suffix') || '';
+    var start = null, dur = 1500;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      var val = target * eased;
+      var txt = dec > 0 ? val.toFixed(dec) : Math.round(val).toString();
+      if (sep) txt = txt.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      el.textContent = txt + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var counters = $$('[data-count]');
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { animateCount(e.target); cio.unobserve(e.target); }
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(function(c){ cio.observe(c); });
+  }
+
+  /* ---------- lightbox ---------- */
+  var lb = $('#lb'), lbImg = $('#lbImg'), lbCap = $('#lbCap');
+  function openLb(src, cap){
+    lbImg.src = src; lbImg.alt = cap || '';
+    lbCap.textContent = cap || '';
+    lb.classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLb(){
+    lb.classList.remove('on');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+  $$('[data-large]').forEach(function(el){
+    el.addEventListener('click', function(){
+      openLb(el.getAttribute('data-large'), el.getAttribute('data-cap') || '');
+    });
+  });
+  lb.addEventListener('click', function(e){ if (e.target === lb || e.target.classList.contains('lb-x')) closeLb(); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && lb.classList.contains('on')) closeLb();
+  });
+
+  /* ---------- smooth anchor offset for fixed nav ---------- */
+  $$('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('href');
+      if (id.length < 2) return;
+      var t = document.querySelector(id);
+      if (!t) return;
+      e.preventDefault();
+      var y = t.getBoundingClientRect().top + window.pageYOffset - (id === '#hero' ? 0 : 54);
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    });
+  });
+})();
+</script>
+</body>
+</html>
