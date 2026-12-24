@@ -8,7 +8,7 @@
 【目录结构】
 index.html            单页网站（内联 CSS / JS，无需构建）
 assets/img/*.jpg      图片（剧照、海报、片尾字幕截图）
-assets/audio/bgm.mp3  背景音乐：《烧秸秆》片尾配乐片段（67 秒循环）
+assets/audio/bgm.mp3  背景音乐：李好《心做し》（唯美钢琴版），74 秒循环
 
 【功能说明】
 - 首屏点击“进入作品集”后开始播放背景音乐（浏览器要求用户点击后才能播放音频）；右下角“配乐”按钮可随时开关。
@@ -31,7 +31,7 @@ assets/files/wang-kaicheng-resume.docx   简历 Word 版（供“下载 Word 版
 - 页面底部两个下载按钮指向 assets/files/ 内的同名文件，替换简历文件后保持文件名即可。
 
 【说明】
-- 背景配乐取自《烧秸秆》片尾配乐（片段），仅作作品集氛围音乐使用。
+- 背景配乐：李好《心做し》（唯美钢琴版），仅作作品集氛围音乐使用。
 - 公网发布后，页面上的手机号和邮箱对所有人可见；如不希望被搜索引擎收录，可在 index.html 的 <head> 里加 <meta name="robots" content="noindex">。
 
 【在线地址（GitHub Pages）】
